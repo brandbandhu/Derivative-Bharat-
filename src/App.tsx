@@ -9,6 +9,7 @@ import Destinations from "@/routes/destinations";
 import Gallery from "@/routes/gallery";
 import GroupTours from "@/routes/group-tours";
 import Home from "@/routes/index";
+import PackageDetail from "@/routes/package-detail";
 import Packages from "@/routes/packages";
 
 const routes: Record<string, React.ComponentType> = {
@@ -27,7 +28,8 @@ function getPath() {
 
 export default function App() {
   const [path, setPath] = useState(getPath);
-  const Page = routes[path] ?? NotFound;
+  const packageSlug = path.startsWith("/packages/") ? path.replace("/packages/", "") : "";
+  const Page = packageSlug ? null : (routes[path] ?? NotFound);
 
   useEffect(() => {
     const onRouteChange = () => {
@@ -47,7 +49,7 @@ export default function App() {
     <>
       <Header />
       <main className="min-h-screen">
-        <Page />
+        {packageSlug ? <PackageDetail slug={packageSlug} /> : <Page />}
       </main>
       <Footer />
       <WhatsAppButton />

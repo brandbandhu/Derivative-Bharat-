@@ -46,9 +46,9 @@ export default function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="container-x flex items-center justify-between h-20">
-        <Link to="/" className="flex items-center gap-3 group">
-          <img src={logo} alt={SITE.name} className="h-12 w-12 object-contain" />
+      <div className="container-x flex items-center justify-between h-32">
+        <Link to="/" className="flex items-center gap-4 group">
+          <img src={logo} alt={SITE.name} className="h-32 w-32 object-contain" />
           <div className="leading-tight">
             <div className={`font-display text-xl font-semibold ${brandTextClass}`}>
               Derivative Bharat

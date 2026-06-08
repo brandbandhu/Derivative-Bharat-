@@ -2,6 +2,7 @@ import Link from "@/components/site/Link";
 import { Facebook, Instagram, Twitter, Youtube, Mail, Phone, MapPin, Send } from "lucide-react";
 import { SITE, destinations } from "@/data/site";
 import { useState } from "react";
+import logo from "@/assets/logo.png";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -11,7 +12,15 @@ export default function Footer() {
     <footer className="bg-[#1a0d0d] text-white/80 mt-20">
       <div className="container-x py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="font-display text-2xl text-white">Derivative Bharat</div>
+          <Link to="/" className="inline-flex items-center gap-3">
+            <img src={logo} alt={SITE.name} className="h-36 w-36 object-contain" />
+            <div className="leading-tight">
+              <div className="font-display text-2xl text-white">Derivative Bharat</div>
+              <div className="text-[10px] tracking-[0.22em] uppercase text-white/55">
+                Heritage Tours of India
+              </div>
+            </div>
+          </Link>
           <p className="mt-4 text-sm leading-relaxed">
             Curated heritage group tours across India — forts, palaces, temples, ancient cities and
             cultural landmarks, designed with care for schools, families, corporates and history
